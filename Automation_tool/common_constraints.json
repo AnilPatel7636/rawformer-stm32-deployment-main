@@ -1,0 +1,26 @@
+{
+    
+    "no_dynamic_dims": true,                
+    "none_as_one": true,                    
+    "max_rank": 4,                          
+    "dim_range": [0, 65536],             
+    "axis_no_batch": true,                 
+  
+  
+    "allowed_tensor_dtypes": ["float32","int8","uint8"],  
+    "allowed_bias_dtypes":    ["int32"],                  
+    "allowed_bool_ops":       ["LOGICAL_AND","LOGICAL_OR","LOGICAL_NOT"],
+  
+
+    "no_unconnected_output": true,          
+  
+
+    "no_hybrid_ops": true,                  
+  
+
+    "layout": "NHWC",                     
+  
+
+    "map_1d_to_2d": true                    
+  }
+  

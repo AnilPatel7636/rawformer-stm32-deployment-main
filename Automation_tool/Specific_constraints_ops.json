@@ -1,0 +1,233 @@
+{
+  "AVERAGE_POOL_2D": {
+     
+    "category": "pooling layer",
+    "input_dtype": ["float32", "int8", "uint8"],
+    "output_dtype": ["float32", "int8", "uint8"],
+    "params": {
+      "stride": "< input size",
+      "filter": "< input size"
+    }
+  },
+  "CONCATENATION": {
+     
+    "category": "merge operator",
+    "input_dtype": ["float32", "int8", "uint8"],
+    "output_dtype": ["float32", "int8", "uint8"],
+    "fused_activations": [
+      "NONE","gelu", "linear", "relu", "relu_n1_to_1", "leaky_relu", "relu6", "elu", "selu",
+      "sigmoid", "hard_sigmoid", "hard_swish", "exponential", "tanh", "softmax",
+      "softplus", "softsign"
+    ],
+    "params": {
+      "concat_axis": "not batch"
+    }
+  },
+  "CONV_2D": {
+     
+    "category": "convolutional layer",
+    "input_dtype": ["float32", "int8", "uint8"],
+    "output_dtype": ["float32", "int8", "uint8"],
+    "fused_activations": [
+      "NONE", "gelu", "linear", "relu", "relu_n1_to_1", "leaky_relu", "relu6", "elu", "selu",
+      "sigmoid", "hard_sigmoid", "hard_swish", "exponential", "tanh", "softmax",
+      "softplus", "softsign"
+    ],
+    "integer_schemes": [
+      "SSSA", "SSSA_CH", "SSUA", "SSUA_CH"
+    ],
+    "params": {
+      "stride": "< input size",
+      "kernel_size": "< input size",
+      "dilation": {
+        "int8": [1]
+      }
+    }
+  },
+  "DEPTHWISE_CONV_2D": {
+     
+    "category": "convolutional layer",
+    "input_dtype": ["float32", "int8", "uint8"],
+    "output_dtype": ["float32", "int8", "uint8"],
+    "fused_activations": [
+      "NONE","gelu", "linear", "relu", "relu_n1_to_1", "leaky_relu", "relu6", "elu", "selu",
+      "sigmoid", "hard_sigmoid", "hard_swish", "exponential", "tanh", "softmax",
+      "softplus", "softsign"
+    ],
+    "integer_schemes": [
+      "SSSA", "SSSA_CH", "SSUA", "SSUA_CH"
+    ],
+    "params": {
+      "stride": "< input size",
+      "kernel_size": "< input size",
+      "dilation": {
+        "int8": [1]
+      }
+    }
+  },
+  "FULLY_CONNECTED": {
+     
+    "category": "core layer",
+    "input_dtype": ["float32", "int8", "uint8"],
+    "output_dtype": ["float32", "int8", "uint8"],
+    "fused_activations": [
+      "NONE", "gelu", "linear", "relu", "relu_n1_to_1", "leaky_relu", "relu6", "elu", "selu",
+      "sigmoid", "hard_sigmoid", "hard_swish", "exponential", "tanh", "softmax",
+      "softplus", "softsign"
+    ],
+    "integer_schemes": [
+      "SSSA", "SSSA_CH", "SSUA", "SSUA_CH"
+    ],
+    "params": {}
+  },
+  "GATHER": {
+     
+    "category": "activation function",
+    "input_dtype": ["float32", "int8", "uint8"],
+    "output_dtype": ["float32", "int8", "uint8"],
+    "params": {
+      "axis": "not batch"
+    }
+  },
+  "LOG_SOFTMAX": {
+     
+    "category": "activation layer",
+    "input_dtype": ["float32"],
+    "output_dtype": ["float32"],
+    "params": {}
+  },
+  "MAX_POOL_2D": {
+     
+    "category": "pooling layer",
+    "input_dtype": ["float32", "int8", "uint8"],
+    "output_dtype": ["float32", "int8", "uint8"],
+    "params": {
+      "stride": "< input size",
+      "filter": "< input size"
+    }
+  },
+  "MIRROR_PAD": {
+     
+    "category": "reshaping layer",
+    "input_dtype": ["float32"],
+    "output_dtype": ["float32"],
+    "params": {
+      "mode": ["REFLECT"]
+    }
+  },
+  "PACK": {
+     
+    "category": "merge operator",
+    "input_dtype": ["float32", "int8", "uint8"],
+    "output_dtype": ["float32", "int8", "uint8"],
+    "params": {}
+  },
+  "PAD": {
+     
+    "category": "reshaping layer",
+    "input_dtype": ["float32"],
+    "output_dtype": ["float32"],
+    "params": {}
+  },
+  "PADV2": {
+     
+    "category": "reshaping layer",
+    "input_dtype": ["float32"],
+    "output_dtype": ["float32"],
+    "params": {}
+  },
+  "REVERSE_V2": {
+     
+    "category": "reshape layer",
+    "input_dtype": ["float32", "int8", "uint8"],
+    "output_dtype": ["float32", "int8", "uint8"],
+    "params": {
+      "reversed_axes": "≤1",
+      "exclude_axes": ["batch"]
+    }
+  },
+  "SLICE": {
+     
+    "category": "reshaping layer",
+    "input_dtype": ["float32", "int8", "uint8"],
+    "output_dtype": ["float32", "int8", "uint8"],
+    "params": {
+      "step": [1]
+    }
+  },
+  "SOFTMAX": {
+     
+    "category": "activation layer",
+    "input_dtype": ["float32"],
+    "output_dtype": ["float32"],
+    "params": {}
+  },
+  "SPLIT": {
+     
+    "category": "split operator",
+    "input_dtype": ["float32", "int8", "uint8"],
+    "output_dtype": ["float32", "int8", "uint8"],
+    "params": {
+      "num_splits": "== split_dim"
+    }
+  },
+  "SPLIT_V": {
+     
+    "category": "split operator",
+    "input_dtype": ["float32", "int8", "uint8"],
+    "output_dtype": ["float32", "int8", "uint8"],
+    "params": {
+      "num_splits": "== size of split dimension"
+    }
+  },
+  "STRIDED_SLICE": {
+     
+    "category": "reshaping layer",
+    "input_dtype": ["float32", "int8", "uint8"],
+    "output_dtype": ["float32", "int8", "uint8"],
+    "params": {
+      "step": [1]
+    }
+  },
+  "TILE": {
+     
+    "category": "reshaping layer",
+    "input_dtype": ["float32", "int8", "uint8"],
+    "output_dtype": ["float32", "int8", "uint8"],
+    "params": {
+      "exclude_axes": ["batch"]
+    }
+  },
+  "TRANSPOSE": {
+     
+    "category": "reshaping layer",
+    "input_dtype": ["float32", "int8", "uint8"],
+    "output_dtype": ["float32", "int8", "uint8"],
+    "params": {
+      "perm": "not batch"
+    }
+  },
+  "TRANSPOSE_CONV": {
+     
+    "category": "convolutional layer",
+    "input_dtype": ["float32", "int8", "uint8"],
+    "output_dtype": ["float32", "int8", "uint8"],
+    "params": {
+      "stride": "< input size"
+      
+    }
+  },
+  "UNIDIRECTIONAL_SEQUENCE_LSTM": {
+     
+    "category": "recurrent layer",
+    "input_dtype": ["float32", "int8"],
+    "output_dtype": ["float32", "int8"],
+    "params": {
+      "mode": ["stateless"],
+      "activation": ["sigmoid"],
+      "recurrent_activation": ["sigmoid"],
+      "return_state": false,
+      "time_major": false
+    }
+  }
+}

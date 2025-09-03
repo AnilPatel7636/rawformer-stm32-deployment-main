@@ -1,0 +1,20 @@
+{
+    "more than 1 axis": {
+      "message": "STM32 only supports reversing one axis at a time.",
+      "template": "x = tf.reverse(x, axis=[{axis}])"
+    },
+    "batch dimension": {
+      "message": "STM32 doesn’t allow reversing the batch axis; switch to a spatial axis.",
+      "template": "x = tf.reverse(x, axis=[{axis}])"
+    },
+    "not batch": {
+      "message": "You can’t concatenate on the batch dimension.",
+      "template": "x = tf.concat([...], axis={axis})"
+    },
+    "tile on batch": {
+      "message": "Tiling the batch dimension is not allowed on STM32.",
+      "template": "# remove batch tile: x = tf.tile(x, multiples=[1, {m_h}, {m_w}, {m_c}])"
+    }
+    
+  }
+  
